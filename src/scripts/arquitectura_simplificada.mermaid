@@ -1,0 +1,12 @@
+graph TD
+    classDef encoder fill:#e1f5fe,stroke:#01579b
+    classDef bridge fill:#fff3e0,stroke:#e65100
+    classDef decoder fill:#e8f5e9,stroke:#1b5e20
+    classDef attention fill:#f3e5f5,stroke:#4a148c
+
+    In[Imagen de Entrada] --> E[Encoder: EfficientNet-B7]:::encoder
+    E -- Características Recalibradas (SE) --> B[Bridge: ASPP + Transformer]:::bridge
+    B --> D[Decoder con Attention Gates]:::decoder
+    D --> Out[Máscara Binaria Final]
+
+    E -. Skip Connections Filtradas .-> D:::attention
